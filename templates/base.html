@@ -23,6 +23,20 @@
     <div class="header-inner">
       <div class="header-left">
         <img src="{{ url_for('static', filename='images/palm-icon.png') }}" alt="City logo" />
+        {% if current_user.is_authenticated %}
+        <div class="user-dropdown">
+          <button class="user-dropdown-btn">
+            {{ current_user.name }}
+            <span class="dropdown-caret">&#9662;</span>
+          </button>
+          <div class="dropdown-menu">
+            <a href="{{ url_for('profile') }}">Your Profile</a>
+            <a href="{{ url_for('settings') }}">Settings</a>
+            <hr>
+            <a href="{{ url_for('logout') }}">Log Out</a>
+          </div>
+        </div>
+        {% endif %}
       </div>
 
       <nav class="header-nav">
@@ -82,16 +96,8 @@
     </div>
   </footer>
 
-  <script>
-    window.addEventListener('scroll', function () {
-      const header = document.querySelector('.site-header');
-      if (window.scrollY > 50) {
-        header.classList.add('scrolled');
-      } else {
-        header.classList.remove('scrolled');
-      }
-    });
-  </script>
+  <script src="{{ url_for('static', filename='js/header.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/dropdown.js') }}"></script>
   {% block extra_js %}{% endblock %}
 </body>
 

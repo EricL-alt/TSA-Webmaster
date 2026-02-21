@@ -1,10 +1,13 @@
 {% extends "base.html" %}
 
+
 {% block title %}City of Miami - Welcome{% endblock %}
+
 
 {% block extra_css %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}" />
 {% endblock %}
+
 
 {% block content %}
 <!-- HERO -->
@@ -15,10 +18,10 @@
   </video>
   <div class="hero__overlay">
     <div class="hero__content">
-      <div class="hero__subtitle">Welcome to</div>
+      <div class="hero__subtitle">WELCOME TO THE CITY OF</div>
       <h1 class="hero__title">MIAMI</h1>
       <form class="hero__search" action="#" method="get">
-        <input type="text" placeholder="Search for services, events, or resources..." aria-label="Search">
+        <input type="text" placeholder="Search for a service or a page" aria-label="Search">
         <button type="submit" aria-label="Search">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
             stroke-linecap="round" stroke-linejoin="round">
@@ -31,11 +34,13 @@
   </div>
 </header>
 
+
 <!-- HIGHLIGHT CAROUSEL -->
 <section class="highlightWrap">
   <button class="circleArrow circleArrow--left" type="button" aria-label="Previous" data-highlight-prev>
     <span>‹</span>
   </button>
+
 
   <div class="highlight" aria-live="polite">
     <!-- Slide 1 -->
@@ -45,6 +50,7 @@
           <img src="{{ url_for('static', filename='images/mh1.png') }}" alt="Highlight image">
         </div>
 
+
         <div class="highlight__right">
           <div class="highlight__title">HIGHLIGHT: THRIVING</div>
           <div class="highlight__title">MIND SOUTH FLORIDA</div>
@@ -53,12 +59,14 @@
             including counseling, crisis support, and education.
           </div>
 
+
           <a class="pillBtn" href="/user/{{27}}">
-            LEARN MORE <span aria-hidden="true">→</span>
+            LEARN MORE
           </a>
         </div>
       </div>
     </article>
+
 
     <!-- Slide 2 -->
     <article class="highlight__slide" data-highlight-slide>
@@ -66,6 +74,7 @@
         <div class="highlight__left">
           <img src="{{ url_for('static', filename='images/ed4.webp') }}" alt="Highlight image">
         </div>
+
 
         <div class="highlight__right">
           <div class="highlight__title">HIGHLIGHT: PROJECT</div>
@@ -75,18 +84,21 @@
             in unstable housing, preparing them to move on to a brighter future.
           </div>
 
+
           <a class="pillBtn" href="/user/{{24}}">
-            LEARN MORE <span aria-hidden="true">→</span>
+            LEARN MORE
           </a>
         </div>
       </div>
     </article>
+
 
     <article class="highlight__slide" data-highlight-slide>
       <div class="highlight__card">
         <div class="highlight__left">
           <img src="{{ url_for('static', filename='images/te1.jpg') }}" alt="Highlight image">
         </div>
+
 
         <div class="highlight__right">
           <div class="highlight__title">HIGHLIGHT: MIAMI</div>
@@ -96,18 +108,21 @@
             to those in need, and assists locals in obtaining jobs in the tech industry.
           </div>
 
+
           <a class="pillBtn" href="/user/{{15}}">
-            LEARN MORE <span aria-hidden="true">→</span>
+            LEARN MORE
           </a>
         </div>
       </div>
     </article>
+
 
     <article class="highlight__slide" data-highlight-slide>
       <div class="highlight__card">
         <div class="highlight__left">
           <img src="{{ url_for('static', filename='images/im1.jpg') }}" alt="Highlight image">
         </div>
+
 
         <div class="highlight__right">
           <div class="highlight__title">HIGHLIGHT: MIAMI-DADE OFFICE</div>
@@ -117,28 +132,57 @@
             integration services across Miami-Dade County.
           </div>
 
+
           <a class="pillBtn" href="/user/{{18}}">
-            LEARN MORE <span aria-hidden="true">→</span>
+            LEARN MORE
           </a>
         </div>
       </div>
     </article>
 
 
-  </div>
+
 
   </div>
+
+
+  </div>
+
 
   <div class="highlight__dots" data-highlight-dots></div>
+
 
   <button class="circleArrow circleArrow--right" type="button" aria-label="Next" data-highlight-next>
     <span>›</span>
   </button>
 </section>
 
+
 <!-- LOOKING FOR -->
+<section class="diversity">
+  <div class="diversity__art">
+    <img style="transform: scale(2.7, 2.7) translateX(17%) translateY(25%);"
+      src="{{ url_for('static', filename='images/path_v4.png') }}" alt="Diversity illustration" class="diversity_img">
+  </div>
+  </div>
+
+
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
 <section class="looking">
   <div class="looking__title">YOU MAY BE LOOKING FOR…</div>
+
 
   <div class="cards">
     <a class="card" href="{{ url_for('resources') }}">
@@ -152,6 +196,7 @@
       <div class="card__dot" aria-hidden="true">›</div>
     </a>
 
+
     <a class="card" href="{{ url_for('about') }}">
       <div class="card__img">
         <img src="{{ url_for('static', filename='images/about-side.webp') }}" alt="">
@@ -162,6 +207,7 @@
       </div>
       <div class="card__dot" aria-hidden="true">›</div>
     </a>
+
 
     <a class="card" href="{{ url_for('suggest') }}">
       <div class="card__img">
@@ -175,21 +221,27 @@
     </a>
   </div>
 </section>
+<p class="diversity-text fade-in-item" style="transform: translateX(6%);">...AND THESE MAKE ONE<br>
+  OF THE MOST DIVERSE<br>
+  CITIES IN THE U.S!</p>
 
 
-<!-- DIVERSITY / INFOGRAPHIC SECTION -->
-<!--<img style="transform: translate(-10%,30%);" src="{{ url_for('static', filename='images/path.jpg') }}" alt="Decorative Squiggle" class="squiggle">
--->
-<section class="diversity">
-  <div class="diversity__art">
-    <img style="transform: scale(1.6, 1.6) translateX(17%);" src="{{ url_for('static', filename='images/path2.jpg') }}"
-      alt="Diversity illustration">
-  </div>
-  </div>
 
-</section>
+
+
+
+
+
+
+
+<div class="diversity-spacer"></div>
+
+
 {% endblock %}
+
 
 {% block extra_js %}
 <script src="{{ url_for('static', filename='js/home.js') }}"></script>
+
+
 {% endblock %}

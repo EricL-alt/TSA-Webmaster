@@ -3,7 +3,7 @@ html, body {
     padding: 0;
     background: #f6efea;
     font-family: Inter, system-ui, sans-serif;
-    color: #113033;
+    color: #4a3f35;
   }
   
   .business-page {
@@ -21,18 +21,18 @@ html, body {
     font-size: 40px;
     font-weight: 900;
     letter-spacing: .08em;
-    color: #6fb6bb;
+    color: #d4b391;
   }
 
   .business-hero h2 {
     font-size: 20px;
     font-weight: 900;
-    color: rgba(17,48,51,.6);
+    color: rgba(74,63,53,.6);
   }
   
   .business-hero p {
     font-size: 13px;
-    color: rgba(17,48,51,.6);
+    color: rgba(74,63,53,.6);
   }
 
   .business-hero a:focus {
@@ -65,7 +65,7 @@ html, body {
   }
   
   .filter-btn.active {
-    background: #6fb6bb;
+    background: #d4b391;
     color: #fff;
   }
   
@@ -87,7 +87,7 @@ html, body {
   }
   
   .business-card:hover {
-    border-color: #6fb6bb;
+    border-color: #d4b391;
     transform: translateY(-4px);
   }
   
@@ -106,7 +106,7 @@ html, body {
   .read-more {
     background: none;
     border: none;
-    color: #4f9da3;
+    color: #b58c67;
     font-size: 11px;
     cursor: pointer;
     padding: 0;
@@ -154,7 +154,7 @@ html, body {
             font-size: 16px;
             font-weight: 900;
             margin: 0 0 20px 0;
-            color: #113033;
+            color: #4a3f35;
         }
 
         /* =========================
@@ -173,7 +173,7 @@ html, body {
             margin-bottom: 6px;
             font-size: 11px;
             font-weight: 900;
-            color: rgba(17,48,51,.7);
+            color: rgba(74,63,53,.7);
             text-transform: uppercase;
             letter-spacing: 0.04em;
         }
@@ -187,7 +187,7 @@ html, body {
             background: #f3eadb;
             font-size: 12px;
             font-family: inherit;
-            color: #113033;
+            color: #4a3f35;
             box-sizing: border-box;
             transition: box-shadow .25s ease;
         }
@@ -200,18 +200,18 @@ html, body {
 
         .form-group input::placeholder,
         .form-group textarea::placeholder {
-            color: rgba(17,48,51,.45);
+            color: rgba(74,63,53,.45);
         }
 
         .form-group input:focus,
         .form-group textarea:focus {
             outline: none;
-            box-shadow: 0 0 0 2px rgba(111,182,187,.4);
+            box-shadow: 0 0 0 2px rgba(212,179,145,.4);
         }
 
         .submit-button {
             padding: 12px 24px;
-            background: #6fb6bb;
+            background: #d4b391;
             color: #fff;
             border: none;
             border-radius: 999px;
@@ -224,7 +224,7 @@ html, body {
         }
 
         .submit-button:hover {
-            background: #5aa8ad;
+            background: #c8a581;
         }
 		
 		/* =========================

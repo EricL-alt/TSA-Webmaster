@@ -96,6 +96,12 @@ def profile():
     return render_template("profile.html", logged_in=False)
 
 
+@app.route('/settings')
+@login_required
+def settings():
+    return render_template("settings.html", logged_in=True)
+
+
 @app.route('/resources')
 def resources():
     suggestions = load_suggestions()
