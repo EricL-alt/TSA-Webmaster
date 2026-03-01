@@ -6,6 +6,10 @@
 <link rel="stylesheet" href="{{ url_for('static', filename='css/events.css') }}">
 {% endblock %}
 
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/events.js') }}"></script>
+{% endblock %}
+
 {% block content %}
 <div class="events-page">
     <div class="events-header">
@@ -16,44 +20,83 @@
     <div class="events-grid">
         <!-- Placeholder Events -->
         <div class="event-card">
-            <div class="event-image" style="background-image: url('{{ url_for('static', filename='images/ev4.webp') }}');"></div>
+            <div class="event-image"
+                style="background-image: url('{{ url_for('static', filename='images/ev4.webp') }}');"></div>
             <div class="event-details">
                 <div class="event-date">MAR 15, 2026</div>
                 <h3 class="event-title">Community Clean-Up</h3>
-                <p class="event-description">Join your neighbors to help clean up our local parks and beaches. Supplies provided!</p>
-                <a href="#" class="event-link">Learn More</a>
+                <p class="event-description-hidden">Join your neighbors to help clean up our local parks and beaches.
+                    Supplies provided!</p>
+                <button class="event-link learn-more-btn" data-title="Community Clean-Up" data-date="MAR 15, 2026"
+                    data-image="{{ url_for('static', filename='images/ev4.webp') }}"
+                    data-desc="Join your neighbors to help clean up our local parks and beaches. Supplies provided!">
+                    Learn More
+                </button>
             </div>
         </div>
 
         <div class="event-card">
-            <div class="event-image" style="background-image: url('{{ url_for('static', filename='images/ed5.jpg') }}');"></div>
+            <div class="event-image"
+                style="background-image: url('{{ url_for('static', filename='images/ed5.jpg') }}');"></div>
             <div class="event-details">
                 <div class="event-date">APR 02, 2026</div>
                 <h3 class="event-title">Music in the Park</h3>
-                <p class="event-description">Enjoy a free concert featuring local artists at Bayfront Park. Bring a blanket!</p>
-                <a href="#" class="event-link">Get Tickets</a>
+                <p class="event-description-hidden">Enjoy a free concert featuring local artists at Bayfront Park. Bring
+                    a blanket!</p>
+                <button class="event-link learn-more-btn" data-title="Music in the Park" data-date="APR 02, 2026"
+                    data-image="{{ url_for('static', filename='images/ed5.jpg') }}"
+                    data-desc="Enjoy a free concert featuring local artists at Bayfront Park. Bring a blanket!">
+                    Learn More
+                </button>
             </div>
         </div>
 
         <div class="event-card">
-            <div class="event-image" style="background-image: url('{{ url_for('static', filename='images/te1.jpg') }}');"></div>
+            <div class="event-image"
+                style="background-image: url('{{ url_for('static', filename='images/te1.jpg') }}');"></div>
             <div class="event-details">
                 <div class="event-date">APR 20, 2026</div>
                 <h3 class="event-title">Tech for All Workshop</h3>
-                <p class="event-description">A free workshop teaching digital literacy skills to seniors and youth.</p>
-                <a href="#" class="event-link">Register</a>
+                <p class="event-description-hidden">A free workshop teaching digital literacy skills to seniors and
+                    youth.</p>
+                <button class="event-link learn-more-btn" data-title="Tech for All Workshop" data-date="APR 20, 2026"
+                    data-image="{{ url_for('static', filename='images/te1.jpg') }}"
+                    data-desc="A free workshop teaching digital literacy skills to seniors and youth.">
+                    Learn More
+                </button>
             </div>
         </div>
-        
+
         <div class="event-card">
-             <div class="event-image" style="background-image: url('{{ url_for('static', filename='images/fo4.jpg') }}');"></div>
+            <div class="event-image"
+                style="background-image: url('{{ url_for('static', filename='images/fo4.jpg') }}');"></div>
             <div class="event-details">
                 <div class="event-date">MAY 05, 2026</div>
                 <h3 class="event-title">Food Drive</h3>
-                <p class="event-description">Supporting local families in need. Canned goods and non-perishables welcome.</p>
-                <a href="#" class="event-link">Volunteer</a>
+                <p class="event-description-hidden">Supporting local families in need. Canned goods and non-perishables
+                    welcome.</p>
+                <button class="event-link learn-more-btn" data-title="Food Drive" data-date="MAY 05, 2026"
+                    data-image="{{ url_for('static', filename='images/fo4.jpg') }}"
+                    data-desc="Supporting local families in need. Canned goods and non-perishables welcome.">
+                    Learn More
+                </button>
             </div>
         </div>
     </div>
 </div>
+
+<!-- Event Modal -->
+<div class="event-modal" id="eventModal">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+        <button class="modal-close" id="closeModal">&times;</button>
+        <div class="modal-image" id="modalImage"></div>
+        <div class="modal-body">
+            <div class="modal-date" id="modalDate"></div>
+            <h2 class="modal-title" id="modalTitle"></h2>
+            <p class="modal-desc" id="modalDesc"></p>
+        </div>
+    </div>
+</div>
+
 {% endblock %}
