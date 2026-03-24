@@ -7,14 +7,13 @@ body {
   margin: 0;
   padding: 0;
   background: #f6efea;
-  /* SAME as home page */
   font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
   color: #4a3f35;
 }
 
 /* =========================
-     PAGE WRAPPER
-     ========================= */
+   PAGE WRAPPER
+   ========================= */
 
 .about-page {
   background: #f6efea;
@@ -23,124 +22,224 @@ body {
 }
 
 /* =========================
-     HERO
-     ========================= */
+   SHARED HEADING STYLE
+   ========================= */
 
-.about-hero {
-  max-width: 980px;
-  margin: 0 auto;
-  padding: 48px 18px 24px;
-  display: flex;
-  align-items: flex-start;
-  gap: 24px;
+.section-heading {
+  font-size: 22px;
+  font-weight: 800;
+  color: #c9a97a;
+  margin: 0 0 16px 0;
+  line-height: 1.2;
 }
 
-.about-hero-img {
-  width: 260px;
-  max-width: 100%;
+.section-heading .teal {
+  color: #3fc6c6;
+}
+
+.section-heading.right-aligned {
+  text-align: right;
+}
+
+/* =========================
+   SECTION 1 – ABOUT OUR PLAN
+   ========================= */
+
+.plan-section {
+  padding: 100px 18px 32px;
+}
+
+.plan-inner {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+/* Wrapper gives the left border line beside the image */
+.plan-photo-wrap {
+  display: inline-block;
+  width: 82%;
+  margin-left: 0;
+  margin-right: auto;
+  margin-bottom: 18px;
+  border-left: 2px solid #c9a97a;
+  padding-left: 10px;
+}
+
+.plan-photo {
+  width: 100%;
   display: block;
-}
-
-.about-title {
-  margin-top: 56px;
-  font-size: 44px;
-  font-weight: 900;
-  letter-spacing: 0.08em;
-  color: #d4b391;
-  line-height: 1;
-}
-
-/* =========================
-     CONTENT CARD
-     ========================= */
-
-.about-card {
-  max-width: 980px;
-  margin: 0 auto;
-  padding: 0 18px;
-}
-
-.about-card-inner {
-  background: #f3eadb;
   border-radius: 6px;
-  padding: 28px;
-  display: grid;
-  grid-template-columns: 1.5fr 1fr;
-  gap: 28px;
+  object-fit: cover;
+  object-position: center;
+  height: 240px;
+}
+
+.plan-steps p {
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 0 0 6px 0;
 }
 
 /* =========================
-     TEXT
-     ========================= */
+   SECTION 2 – WHEN WE PLAN IT RIGHT
+   ========================= */
 
-.about-text h2 {
-  font-size: 13px;
-  font-weight: 900;
-  letter-spacing: 0.04em;
-  margin-bottom: 10px;
+.right-section {
+  padding: 0 18px 40px;
 }
 
-.about-text p {
-  font-size: 12px;
-  line-height: 1.55;
+.right-inner {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+/* Wrapper gives the right border line beside the image */
+.right-photo-wrap {
+  display: block;
+  width: 82%;
+  margin-left: auto;
+  margin-right: 0;
+  margin-bottom: 14px;
+  border-right: 2px solid #c9a97a;
+  padding-right: 10px;
+}
+
+.right-photo {
+  width: 100%;
+  display: block;
+  border-radius: 6px;
+  object-fit: cover;
+  object-position: center;
+  height: 260px;
+}
+
+.section-quote {
+  font-size: 11px;
+  font-style: italic;
+  text-align: right;
+  color: #555;
+  margin: 0;
+  padding-right: 4px;
+}
+
+/* =========================
+   SECTION 3 – NUMBERS
+   ========================= */
+
+.numbers-section {
+  padding: 0 18px 40px;
+}
+
+.numbers-inner {
+  max-width: 640px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 28px;
+  align-items: start;
+}
+
+/* Left column */
+.numbers-heading {
+  font-size: 18px;
   margin-bottom: 18px;
 }
 
-.about-text h3 {
-  font-size: 13px;
-  font-weight: 800;
-  margin-bottom: 8px;
+.person-block {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
-.about-text ul {
-  padding-left: 16px;
+/* Wrapper gives the left border line beside the person image */
+.person-photo-wrap {
+  border-left: 2px solid #c9a97a;
+  padding-left: 10px;
+}
+
+.person-photo {
+  width: 100%;
+  border-radius: 4px;
+  display: block;
+  object-fit: cover;
+  object-position: top;
+  height: 420px;
+}
+
+.person-quote {
+  font-size: 11px;
+  font-style: italic;
+  color: #555;
   margin: 0;
 }
 
-.about-text li {
-  font-size: 12px;
-  margin-bottom: 6px;
+/* Right column — stats */
+.numbers-right {
+  padding-top: 8px;
 }
 
-/* =========================
-     SIDE IMAGE
-     ========================= */
-
-.about-image img {
-  width: 100%;
-  display: block;
-  border-radius: 4px;
-}
-
-/* =========================
-     QUOTE
-     ========================= */
-
-.about-quote {
-  text-align: center;
+.goal-label {
   font-size: 11px;
-  font-style: italic;
-  margin: 18px auto 0;
-  color: #444;
-  max-width: 700px;
+  text-align: right;
+  color: #888;
+  margin: 0 0 10px 0;
+}
+
+.stat-bar-group {
+  margin-bottom: 14px;
+}
+
+.stat-bar-label {
+  font-size: 11px;
+  font-weight: 600;
+  margin-bottom: 5px;
+  color: #4a3f35;
+}
+
+.stat-sub {
+  font-weight: 400;
+  color: #888;
+}
+
+.bar-track {
+  width: 100%;
+  height: 22px;
+  background: #e0d5c8;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.4s ease;
 }
 
 /* =========================
-     RESPONSIVE
-     ========================= */
+   RESPONSIVE
+   ========================= */
 
-@media (max-width: 760px) {
-  .about-hero {
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-  }
-
-  .about-title {
-    margin-top: 20px;
-  }
-
-  .about-card-inner {
+@media (max-width: 640px) {
+  .numbers-inner {
     grid-template-columns: 1fr;
+  }
+
+  .section-heading.right-aligned {
+    text-align: left;
+  }
+
+  .section-quote {
+    text-align: left;
+  }
+
+  .person-photo {
+    height: 300px;
+  }
+
+  .plan-photo-wrap,
+  .right-photo-wrap {
+    width: 100%;
+    margin-left: 0;
+    margin-right: 0;
   }
 }
