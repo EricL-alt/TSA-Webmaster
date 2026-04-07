@@ -1,0 +1,146 @@
+<head>
+  <meta charset="UTF-8">
+  <title>Resources - City of Miami</title>
+  <style>
+    #searchBar {
+      width: 100%;
+      height: 20px;
+      padding: 10px;
+      color: #ee6f57;
+      font-size: 11px;
+      color: #555;
+      margin-bottom: 20px;
+      border: 2px solid #ddd;
+      border-radius: 4px;
+      box-sizing: border-box;
+      border: none;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+
+{% extends "base.html" %}
+
+{% block title %}Services – City of Miami{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/services.css') }}" />
+{% endblock %}
+
+{% block content %}
+<main class="services-page">
+
+  <!-- BANNER -->
+  <div
+    style="position:relative; left:50%; margin-left:-50vw; width:100vw; height:440px; overflow:hidden; margin-top:-40px; margin-bottom:30px;">
+    <img src="{{ url_for('static', filename='images/banner3.png') }}" alt="Resources"
+      style="width:100%; height:100%; object-fit:cover; object-position:center; display:block;">
+    <div
+      style="position:absolute; inset:0; background:rgba(0,0,0,0.38); display:flex; align-items:center; justify-content:center;">
+      <h1
+        style="color:#fff; font-size:42px; font-weight:800; letter-spacing:0.04em; margin:0; text-shadow:0 2px 12px rgba(0,0,0,0.35);">
+        Resources</h1>
+    </div>
+  </div>
+
+  <section class="services-layout">
+
+    <!-- FILTERS -->
+    <aside class="filters">
+      <h4>FILTERS</h4>
+      <h3 class="dropdown-btn cat">CATEGORIES <span class="drop-cat dropdown-caret">&#9652;</span></h3>
+      <div class="dropdown-cat">
+        <button class="filter-btn cat active" data-filter="all">All</button>
+        <button class="filter-btn cat" data-filter="health">Health</button>
+        <button class="filter-btn cat" data-filter="mental-health">Mental Health</button>
+        <button class="filter-btn cat" data-filter="immigration">Immigration</button>
+        <button class="filter-btn cat" data-filter="housing">Housing</button>
+        <button class="filter-btn cat" data-filter="education">Education</button>
+        <button class="filter-btn cat" data-filter="technology">Technology</button>
+        <button class="filter-btn cat" data-filter="environment">Environment</button>
+        <button class="filter-btn cat" data-filter="food">Food</button>
+      </div>
+      <h3 class="dropdown-btn area">AREA <span class="drop-area dropdown-caret">&#9662;</span></h3>
+      <div class="dropdown-area hidden">
+        <button class="filter-btn area" data-filter="Miami-based">Miami Based</button>
+        <button class="filter-btn area" data-filter="South-Florida-based">South-Florida Based</button>
+        <button class="filter-btn area" data-filter="Florida-based">Florida Based</button>
+        <button class="filter-btn comp" data-filter="National">National</button>
+      </div>
+      <h3 class="dropdown-btn comp">COMPANY TYPE <span class="drop-comp dropdown-caret">&#9662;</span></h3>
+      <div class="dropdown-comp hidden">
+        <button class="filter-btn comp" data-filter="Non-profit">Non-Profit</button>
+        <button class="filter-btn comp" data-filter="Gov-Organization">Government Organization</button>
+        <button class="filter-btn comp" data-filter="For-Profit">For Profit</button>
+      </div>
+      <h3 class="dropdown-btn access">HOW TO ACCESS <span class="drop-access dropdown-caret">&#9662;</span></h3>
+      <div class="dropdown-access hidden">
+        <button class="filter-btn access" data-filter="In-person">In-person</button>
+        <button class="filter-btn access" data-filter="Online">Online</button>
+      </div>
+
+      <h3 class="dropdown-btn price">AVERAGE PRICE <span class="drop-price dropdown-caret">&#9662;</span></h3>
+      <div class="dropdown-price hidden">
+
+        <!--PRICE SLIDER-->
+        <div class="range-slider">
+          <input type="number" class="min-price" value="0" min="0" max="5000">
+          <input type="number" class="max-price" value="5000" min="0" max="5000">
+
+          <div class="range">
+            <input type="range" class="min-input" value="0" min="0" max="5000">
+            <input type="range" class="max-input" value="5000" min="0" max="5000">
+
+            <div class="slider">
+              <div class="progress"></div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </aside>
+
+
+    <!-- CARDS -->
+    <div type="container">
+
+      <input type="text" class="searchBar" id="searchBar" placeholder="Search suggestions..."
+        onkeyup="filterSuggestions()" value={{dest}}>
+
+      <p id="noResults" class="hidden" style="font-size: 12px">No resources match your filters.</p>
+
+      <section class="services-grid">
+
+        {% for i in sugestions %}
+        <article class="service-card" data-categories='{{ i[2] | tojson }}' data-comp={{i[8]}} data-area={{i[9]}}
+          data-access={{i[10]}} data-price={{i[11]}}>
+          <img src="{{ url_for('static', filename=i[1]) }}" alt="">
+          <div class="card-body">
+            <h4>{{i[0]}}</h4>
+            <div class="card-categories">
+              <div>
+                {% for category in i[2] %}
+                <div class="category-badge">{{ category | replace('-', ' ') | title }}</span></div>
+                {% endfor %}
+              </div>
+            </div>
+            <p> {{i[3]}}</p>
+            <a href="/user/{{loop.index0}}"><button class="read-more">READ MORE</button></a>
+          </div>
+        </article>
+        {% endfor %}
+
+      </section>
+    </div>
+
+</main>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/services.js') }}"></script>
+{% endblock %}

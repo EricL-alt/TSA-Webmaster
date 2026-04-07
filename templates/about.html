@@ -1,0 +1,166 @@
+{% extends "base.html" %}
+
+{% block title %}About Us – City of Miami{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/about.css') }}" />
+{% endblock %}
+
+{% block content %}
+<main class="about-page">
+
+  <!-- BANNER -->
+  <div class="page-banner">
+    <img src="{{ url_for('static', filename='images/banner1.png') }}" alt="About Us banner" class="page-banner__img" />
+    <div class="page-banner__overlay">
+      <h1 class="page-banner__title">About Us</h1>
+    </div>
+  </div>
+
+  <!-- SECTION 1: ABOUT OUR PLAN -->
+  <section class="plan-section">
+    <div class="plan-inner">
+      <h2 class="section-heading">About Our <span class="teal">Plan</span></h2>
+
+      <!-- wrap gives left tan line -->
+      <div class="plan-photo-wrap">
+        <img src="{{ url_for('static', filename='images/about-aerial.jpg') }}" alt="Aerial view of Miami neighborhood"
+          class="plan-photo" />
+      </div>
+
+      <div class="plan-steps">
+        <p><strong>Step 1:</strong> Compile starting resources for people to discover.</p>
+        <p><strong>Step 2:</strong> Miami residents share new resources through our website.</p>
+        <p><strong>Step 3:</strong> Miami residents become more connected over their shared experiences.</p>
+        <p><strong>Step 4:</strong> People obtain the support they need to better themselves and Miami.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: WHEN WE PLAN IT RIGHT -->
+  <section class="right-section">
+    <div class="right-inner">
+      <h2 class="section-heading right-aligned">When We Plan It Right</h2>
+
+      <!-- wrap gives right tan line -->
+      <div class="right-photo-wrap">
+        <img src="{{ url_for('static', filename='images/about-seniors.jpg') }}" alt="Group of seniors talking"
+          class="right-photo" />
+      </div>
+
+      <p class="section-quote">
+        "I discovered the Jackson Health System through the Miami Resource Hub and with their help my leg recovered <br> — thank you Miami!"
+      </p>
+    </div>
+  </section>
+
+  <!-- SECTION 3: WHEN NUMBERS SPEAK LOUDER -->
+  <section class="numbers-section">
+    <div class="numbers-inner">
+
+      <!-- LEFT: person + quote -->
+      <div class="numbers-left">
+        <h2 class="section-heading numbers-heading">
+          When <span class="teal">Numbers<br>Speak Louder</span><br>Than Words
+        </h2>
+        <div class="person-block">
+          <!-- wrap gives left tan line -->
+          <div class="person-photo-wrap">
+            <img src="{{ url_for('static', filename='images/about-person.jpg') }}" alt="Community member"
+              class="person-photo" />
+          </div>
+          <p class="person-quote">
+            "I grew up in poverty and frequently had to rely on food banks and church services for meals. 
+            Now, I volunteer at Farm Share and promote all the food banks that helped me through Miami Resource Hub."
+          </p>
+        </div>
+      </div>
+
+      <!-- RIGHT: stats (no lines, just bars) -->
+      <div class="numbers-right">
+        <p class="goal-label">Goal: 88%</p>
+
+        <div class="stat-bar-group">
+          <div class="stat-bar-label">89,000 Lives Saved <span class="stat-sub">(120% of 60,000)</span></div>
+          <div class="bar-track">
+            <div class="bar-fill" style="width: 100%; background: #3fc6c6;"></div>
+          </div>
+        </div>
+
+        <div class="stat-bar-group">
+          <div class="stat-bar-label">100,000,000 Millions Donated <span class="stat-sub">(75% of 140,000,000)</span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill" style="width: 75%; background: #3fc6c6;"></div>
+          </div>
+        </div>
+
+        <div class="stat-bar-group">
+          <div class="stat-bar-label">18 New Startups <span class="stat-sub">(90% of 20)</span></div>
+          <div class="bar-track">
+            <div class="bar-fill" style="width: 90%; background: #3fc6c6;"></div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECTION 4: WE ARE -->
+  <section class="weare-section">
+    <div class="weare-inner">
+
+      <h2 class="weare-heading">WE ARE<span class="weare-ellipsis">...</span></h2>
+
+      <div class="weare-cards">
+
+        <div class="weare-card" data-author="– Rachel Martin, Head of Website Development" data-blurb="“Growing up in Miami, I frequently relied on free educational and extracurricular programs to explore new interests. Without their help, I wouldn't have been able to discover my love for programming. It's been an honor to give back to the programs that helped me get my education through the building of this website.”">
+          <img class="grayscale" src="{{ url_for('static', filename='images/team-1.png') }}" alt="Team member 1" />
+        </div>
+
+        <div class="weare-card" data-author="– Daniel Meyers, Head of Accounting" data-blurb="“I have always had a passion for managing funds and allocating them in the best way possible. For most of my career, I have worked for for-profit businesses that prioritized profit over quality. Working with Miami research hub has been a great change of pace, allowing me to prioritize community impact instead.”">
+          <img class="grayscale" src="{{ url_for('static', filename='images/team-2.png') }}" alt="Team member 2" />
+        </div>
+
+        <div class="weare-card" data-author="– Beatrice Gardner, Head of Fundraising" data-blurb="“After volunteering as a fundraiser in college, I realized it was the perfect job for me. It allows me to socialize and form new connections while supporting the organizations I love.”">
+          <img class="grayscale" src="{{ url_for('static', filename='images/team-3.png') }}" alt="Team member 3" />
+        </div>
+
+        <div class="weare-card" data-author="– Alison Ross, Head of Design and Marketing" data-blurb="“My family volunteered very frequently and I would often join them as a child. Overtime, I've gained an admiration for the non-profits and other community organizations in the area. Working as a graphic designer for these groups has allowed me to merge my passion for art with a cause I wholeheartedly support.”">
+          <img class="grayscale" src="{{ url_for('static', filename='images/team-4.png') }}" alt="Team member 4" />
+        </div>
+
+        <div class="weare-card" data-author="– Kara Wu, Head of Outreach" data-blurb="When I first joined NHS in high school, I discovered my love for serving my community, leading me to spend most of my career working for them. Now, I serve as Miami Resource Hub's Head of Outreach to help connect different programs with eachother and the Miami Resource Hub.”">
+          <img class="grayscale" src="{{ url_for('static', filename='images/team-5.png') }}" alt="Team member 5" />
+        </div>
+
+      </div>
+
+      <p class="weare-quote" id="weare-quote">&nbsp;</p>
+      <p class="weare-quote" id="weare-author">&nbsp;</p>
+
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      const quoteEl = document.getElementById('weare-quote');
+      const authorEl = document.getElementById('weare-author');
+      document.querySelectorAll('.weare-card').forEach(function (card) {
+        card.addEventListener('mouseenter', function () {
+          quoteEl.textContent = card.dataset.blurb;
+          authorEl.textContent = card.dataset.author;
+          document.querySelectorAll('.weare-card').forEach(img => img.classList.add("grayscale"));
+          card.classList.remove("grayscale");
+        });
+        card.addEventListener('mouseleave', function () {
+          quoteEl.innerHTML = '&nbsp;';
+          authorEl.innerHTML = '&nbsp;';
+        });
+      });
+    })();
+  </script>
+
+</main>
+{% endblock %}
